@@ -10,9 +10,11 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model Post {
+model Task {
   id        Int      @id @default(autoincrement())
-  content   String
-  postedBy  String   @db.VarChar(255)
+  title     String   @db.VarChar(255)
+  assignee  String?  @db.VarChar(255)
+  createdBy String   @db.VarChar(255)
+  done      Boolean  @default(false)
   createdAt DateTime @db.Timestamptz(6) @default(now())
 }

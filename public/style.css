@@ -1,11 +1,15 @@
 body.container {
-  padding-top: 70px;
-  padding-bottom: 200px;
+  padding-top: 80px;
+  padding-bottom: 40px;
 }
-:root {
-  scroll-behavior: auto;
-}
-p.card-text {
+.task-title {
   white-space: pre-wrap;
   word-break: break-all;
+}
+/* 完了済みのやることは薄くして取り消し線を引く */
+.task-done .task-main {
+  opacity: 0.5;
+}
+.task-done .task-title {
+  text-decoration: line-through;
 }

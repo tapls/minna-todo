@@ -18,7 +18,8 @@ const server = http.createServer(basic.check((req, res) => {
     console.error('Client Error', e);
   });
 
-const port = 8000;
+// Render ではポート番号が環境変数 PORT で渡される。手元では 8000 を使う
+const port = process.env.PORT || 8000;
 server.listen(port, () => {
   console.info(`Listening on ${port}`);
 });

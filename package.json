@@ -1,7 +1,7 @@
 {
-  "name": "nn-chat",
+  "name": "minna-todo",
   "version": "1.0.0",
-  "description": "NNチャット",
+  "description": "みんなのToDo（共有ToDoリスト）",
   "main": "index.js",
   "scripts": {
     "test": "node --test"

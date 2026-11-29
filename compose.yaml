@@ -8,16 +8,22 @@ services:
       - .:/app
       - node_modules:/app/node_modules
     depends_on:
-      - db
+      db:
+        condition: service_healthy
   db:
     image: postgres:16.1
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: nn_chat
+      POSTGRES_DB: minna_todo
       TZ: "Asia/Tokyo"
     volumes:
-      - ../nn-chat-db:/var/lib/postgresql/data
+      - ../minna-todo-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -U postgres -d minna_todo"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
 
 volumes:
   node_modules:
